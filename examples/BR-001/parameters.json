@@ -1,0 +1,7 @@
+{
+  "petals": 5,
+  "hub_radius_mm": 18,
+  "petal_radius_mm": 16,
+  "petal_center_mm": 25,
+  "thickness_mm": 8
+}
