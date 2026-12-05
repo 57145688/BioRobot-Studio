@@ -1,0 +1,33 @@
+name: BR-002 Mold Direction Screen
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'examples/BR-002/demold.py'
+      - '.github/workflows/br002-demold.yml'
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: BioRobot-Studio
+      - uses: actions/checkout@v4
+        with:
+          repository: 57145688/BioSoft-Core
+          ref: 7427b2f6b6578fae32477ecc43f84dc807b5143d
+          path: BioSoft-Core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r BioSoft-Core/requirements-demold.txt
+      - run: python BioRobot-Studio/examples/BR-002/generate.py
+      - run: python BioRobot-Studio/examples/BR-002/demold.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BR-002-demold-screen
+          path: BioRobot-Studio/examples/BR-002/outputs/demold/
+          retention-days: 7
