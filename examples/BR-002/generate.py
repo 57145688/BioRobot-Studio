@@ -1,7 +1,7 @@
 """BR-002 passive biomimetic octopus arm geometry, no pressure rating."""
 from pathlib import Path
 import math,sys,json
-from build123d import Cone, Sphere, Pos, Plane, Align
+from build123d import Cone, Pos, Plane, Align, Axis, GeomType, fillet
 HERE=Path(__file__).resolve().parent
 CORE=HERE.parents[2]/"BioSoft-Core"
 sys.path.insert(0,str(CORE))
@@ -16,9 +16,11 @@ def generate(p):
     if not all(math.isfinite(v) and v>0 for v in (L,R,r,a,start,end,rb,rt,hb,ht)) or not (0<r<R<L and 0<start<end<L-r and 15<=a<=65 and 2<=n<=30 and type(n) is int and rt<=rb and ht<=hb):
         raise ValueError("invalid dimensions")
     if (end-start)/(n-1)<=2*rb:raise ValueError("axial cup overlap")
-    H=L-r
+    H=L
     align=(Align.CENTER,Align.CENTER,Align.MIN)
-    arm=Cone(R,r,H,align=align)+Pos(0,0,H)*Sphere(r)
+    arm=Cone(R,r,H,align=align)
+    top=arm.edges().filter_by(GeomType.CIRCLE).sort_by(Axis.Z)[-1:]
+    arm=fillet(top,radius=min(1.0,r/3))
     body_report=export_model(arm,HERE/"outputs","arm_blank")
     cups=[]
     for i in range(n):
