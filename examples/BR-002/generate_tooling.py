@@ -4,14 +4,15 @@ import sys,json,math
 from build123d import Box,Align,Pos,import_step
 HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(HERE.parents[2]/"BioSoft-Core"))
 from biosoft_geometry import export_model
-def main():
-    source=import_step(str(HERE/"outputs/octopus_arm.step"))
+def main(output=None):
+    output=Path(output) if output is not None else HERE/"outputs"
+    source=import_step(str(output/"octopus_arm.step"))
     bb=source.bounding_box();border=5
     x=max(abs(bb.min.X),abs(bb.max.X))+border
     y0=bb.min.Y-border;y1=bb.max.Y+border
     z0=bb.min.Z-0.0;z1=bb.max.Z+border
     align=(Align.MIN,Align.MIN,Align.MIN)
-    out=HERE/"outputs/v03";out.mkdir(parents=True,exist_ok=True)
+    out=output/"v03";out.mkdir(parents=True,exist_ok=True)
     reports={};removed=0
     for name,x0 in (("mold_A",-x),("mold_B",0)):
         blank=Pos(x0,y0,z0)*Box(x,y1-y0,z1-z0,align=align)
