@@ -28,8 +28,9 @@ jobs:
       - run: python BioRobot-Studio/examples/BR-002/generate.py
       - run: python BioRobot-Studio/examples/BR-002/generate_actuation.py
       - run: python BioRobot-Studio/examples/BR-002/verify_actuation.py
+      - run: python BioRobot-Studio/examples/BR-002/generate_tooling.py
       - uses: actions/upload-artifact@v4
         with:
-          name: BR-002-octopus-arm-v02
+          name: BR-002-octopus-arm-v03
           path: BioRobot-Studio/examples/BR-002/outputs/
           retention-days: 7
