@@ -1,0 +1,16 @@
+{
+  "chamber_count": 3,
+  "center_offset_mm": 4.5,
+  "inlet_radius_mm": 3,
+  "distal_radius_mm": 1.4,
+  "depth_mm": 120,
+  "minimum_nominal_outer_wall_mm": 1.5,
+  "minimum_nominal_inter_chamber_wall_mm": 1.5,
+  "orientation_deg": 90,
+  "preview_bend_deg": [
+    0,
+    30,
+    60,
+    90
+  ]
+}
