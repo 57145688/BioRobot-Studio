@@ -1,0 +1,29 @@
+name: BioRobot Professional MCP
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'biorobot_agent.py'
+      - 'tools/agent_smoke.py'
+      - 'examples/BR-002/**'
+      - '.github/workflows/agent-professional.yml'
+permissions:
+  contents: read
+jobs:
+  approved-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: BioRobot-Studio
+      - uses: actions/checkout@v4
+        with:
+          repository: 57145688/BioSoft-Core
+          ref: 1bad89816f657a85d838ab9231cba9a2cb86a78f
+          path: BioSoft-Core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r BioSoft-Core/requirements-mcp.txt -r BioSoft-Core/requirements-geometry.txt
+      - run: python BioRobot-Studio/tools/agent_smoke.py
