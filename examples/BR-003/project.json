@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1",
+  "project_id": "BR-003",
+  "domain": "biorobot",
+  "units": "SI",
+  "objects": [
+    {
+      "id": "skeleton",
+      "kind": "body",
+      "parameters": {
+        "profile": "BioCat-01",
+        "length_m": 0.26
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "joints",
+      "kind": "experiment",
+      "parameters": {
+        "scope": "planar rigid-link kinematics",
+        "active_leg_dof": 8
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "tail",
+      "kind": "reinforcement",
+      "parameters": {
+        "scope": "segmented flexible tail concept"
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "air",
+      "kind": "chamber",
+      "parameters": {
+        "scope": "optional soft abdominal module; not modeled"
+      },
+      "status": "hold"
+    },
+    {
+      "id": "tooling",
+      "kind": "mold",
+      "parameters": {
+        "scope": "not modeled"
+      },
+      "status": "hold"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "skeleton",
+      "target": "joints"
+    },
+    {
+      "source": "skeleton",
+      "target": "tail"
+    },
+    {
+      "source": "skeleton",
+      "target": "air"
+    },
+    {
+      "source": "air",
+      "target": "tooling"
+    }
+  ]
+}
