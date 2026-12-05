@@ -1,0 +1,3 @@
+# BR-002 — Octopus arm
+A passive tapered biomimetic arm, 180 mm long with 26 recessed cup-shaped surface features in two rows. The dimensions are synthetic design assumptions, not measured biological data or validated gripping performance. Body and cups are a connected BRep candidate. Internal actuation chambers, actual suction/valves, deformation solver, molding and material qualification remain HOLD.
+Run with BioSoft-Core sibling checkout and its geometry environment: python examples/BR-002/generate.py. Exports STEP, STL (mm), GLB (m), geometry reports and design metadata into outputs. The local offline BioSoft result viewer can open this output directory. The pinned Core revision for CI is 748f78b7c3680e4decfe8a6a57a21dec0506cae2.
