@@ -26,8 +26,10 @@ jobs:
       - run: python -m pip install -r BioSoft-Core/requirements-qa.txt -r BioSoft-Core/requirements-geometry.txt
       - run: python BioSoft-Core/biosoft_validate.py BioRobot-Studio/examples/BR-002/project.json
       - run: python BioRobot-Studio/examples/BR-002/generate.py
+      - run: python BioRobot-Studio/examples/BR-002/generate_actuation.py
+      - run: python BioRobot-Studio/examples/BR-002/verify_actuation.py
       - uses: actions/upload-artifact@v4
         with:
-          name: BR-002-octopus-arm
+          name: BR-002-octopus-arm-v02
           path: BioRobot-Studio/examples/BR-002/outputs/
           retention-days: 7
