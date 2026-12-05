@@ -18,9 +18,28 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: 57145688/BioSoft-Core
-          ref: 4c67a7143d324d573d70768763a3f4ff77591fa1
+          ref: 643d18f64f552a56faf4fc19ca9498e06e1ca896
           path: BioSoft-Core
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python BioRobot-Studio/studio.py --smoke
+  screenshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: BioRobot-Studio
+      - uses: actions/checkout@v4
+        with:
+          repository: 57145688/BioSoft-Core
+          ref: 643d18f64f552a56faf4fc19ca9498e06e1ca896
+          path: BioSoft-Core
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth python3-tk python3-pil python3-pil.imagetk fonts-noto-cjk
+      - run: xvfb-run -a -s "-screen 0 1440x960x24" /usr/bin/python3 BioRobot-Studio/studio.py --screenshot fea screenshots/BioRobot-Studio.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BioRobot-Studio-actual-GUI
+          path: screenshots/
+          retention-days: 7
