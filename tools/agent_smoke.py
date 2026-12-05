@@ -2,11 +2,14 @@ import asyncio,sys,tempfile,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from biorobot_agent import RobotJobs,make_server
-from mcp.shared.memory import create_connected_server_and_client_session
+from mcp import ClientSession,StdioServerParameters
+from mcp.client.stdio import stdio_client
 async def main():
     with tempfile.TemporaryDirectory() as d:
         store=RobotJobs(d)
-        async with create_connected_server_and_client_session(make_server(store)._mcp_server) as session:
+        params=StdioServerParameters(command=sys.executable,args=[str(ROOT/'biorobot_agent.py'),'--workspace',d])
+        async with stdio_client(params) as (read,write), ClientSession(read,write) as session:
+            await session.initialize()
             names={t.name for t in (await session.list_tools()).tools}
             assert "execute_approved_octopus" in names and "approve_local" not in names
             async def call(name,args,error=False):
