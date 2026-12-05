@@ -67,4 +67,6 @@ def make_server(store):
     return server
 if __name__=="__main__":
     # Separate from HumanBio; local Qt review uses the same directory.
-    make_server(RobotJobs(ROOT/"agent_jobs")).run(transport="stdio")
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument("--workspace",type=Path,default=ROOT/"agent_jobs");a=parser.parse_args()
+    make_server(RobotJobs(a.workspace)).run(transport="stdio")
