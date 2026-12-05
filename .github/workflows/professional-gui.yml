@@ -1,0 +1,26 @@
+name: Professional Studio GUI
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'studio.py'
+      - '.github/workflows/professional-gui.yml'
+permissions:
+  contents: read
+jobs:
+  gui:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: BioRobot-Studio
+      - uses: actions/checkout@v4
+        with:
+          repository: 57145688/BioSoft-Core
+          ref: 4c67a7143d324d573d70768763a3f4ff77591fa1
+          path: BioSoft-Core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python BioRobot-Studio/studio.py --smoke
