@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "project_id": "BR-002",
+  "domain": "biorobot",
+  "units": "SI",
+  "objects": [
+    {
+      "id": "outline",
+      "kind": "outline",
+      "parameters": {
+        "profile": "tapered_axisymmetric"
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "body",
+      "kind": "body",
+      "parameters": {
+        "geometry": "tapered_arm_with_sucker_array"
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "chambers",
+      "kind": "chamber",
+      "parameters": {
+        "scope": "not modeled"
+      },
+      "status": "hold"
+    },
+    {
+      "id": "mold",
+      "kind": "mold",
+      "parameters": {
+        "scope": "not modeled"
+      },
+      "status": "hold"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "outline",
+      "target": "body"
+    },
+    {
+      "source": "body",
+      "target": "chambers"
+    },
+    {
+      "source": "chambers",
+      "target": "mold"
+    }
+  ]
+}
