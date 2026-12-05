@@ -1,0 +1,35 @@
+name: BR-002 CAD FEA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'examples/BR-002/fea_arm.py'
+      - '.github/workflows/br002-fea.yml'
+permissions:
+  contents: read
+jobs:
+  fea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: BioRobot-Studio
+      - uses: actions/checkout@v4
+        with:
+          repository: 57145688/BioSoft-Core
+          ref: 997add4714bc6fe73e8fe0bd66ac6c2d58400f92
+          path: BioSoft-Core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libglu1-mesa
+      - run: python -m pip install -r BioSoft-Core/requirements-geometry.txt -r BioSoft-Core/requirements-cad-fea.txt
+      - run: python BioRobot-Studio/examples/BR-002/generate.py
+      - run: python BioRobot-Studio/examples/BR-002/generate_actuation.py
+      - run: python BioRobot-Studio/examples/BR-002/fea_arm.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BR-002-STEP-FEA
+          path: BioRobot-Studio/examples/BR-002/outputs/fea/
+          retention-days: 7
