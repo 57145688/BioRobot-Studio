@@ -1,0 +1,3 @@
+# V0.3 split-tool geometry candidate
+The passive exterior is the cavity reference; V0.2 provides independent root-open tapered core geometry. The two exterior negative blocks split at x=0 and are independently exported and STEP-reimported. The sum of cavity volumes must equal the passive exterior solid volume.
+The suction cup recesses can create undercuts. This negative model is not a proven demoldable A/B tool or casting process. Core carrier, venting, gates, draft, tolerance stack, shrinkage, mold material, release method and pressure qualification remain HOLD. Do not manufacture from this candidate without independent review. No changes to V0.1 or V0.2 output.
