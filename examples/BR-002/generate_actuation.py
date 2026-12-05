@@ -22,7 +22,8 @@ def bend_preview(length,angle_deg,segments=60):
         points.append([x,0,z])
     return {"imposed_bend_deg":angle_deg,"arc_length_mm":length,"centerline_mm":points}
 
-def generate(p,q):
+def generate(p,q,output=None):
+    output=Path(output) if output is not None else HERE/"outputs"
     L,R,r=(p[k] for k in ("length_mm","base_radius_mm","tip_radius_mm"))
     off,a,b,h=(q[k] for k in ("center_offset_mm","inlet_radius_mm","distal_radius_mm","depth_mm"))
     w,lig=(q[k] for k in ("minimum_nominal_outer_wall_mm","minimum_nominal_inter_chamber_wall_mm"))
@@ -31,10 +32,10 @@ def generate(p,q):
     wall=min(R-off-a,R+(r-R)*h/L-off-b)
     separation=math.sqrt(3)*off-2*a
     if wall<w or separation<lig:raise ValueError("nominal geometric ligament too small")
-    source=HERE/"outputs/octopus_arm.step"
+    source=output/"octopus_arm.step"
     original=import_step(str(source))
     body=original
-    out=HERE/"outputs/v02";out.mkdir(parents=True,exist_ok=True)
+    out=output/"v02";out.mkdir(parents=True,exist_ok=True)
     align=(Align.CENTER,Align.CENTER,Align.MIN)
     chambers=[]
     removed=0.
