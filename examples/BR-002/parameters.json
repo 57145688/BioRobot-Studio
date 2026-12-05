@@ -1,0 +1,13 @@
+{
+  "length_mm": 180,
+  "base_radius_mm": 16,
+  "tip_radius_mm": 3.5,
+  "sucker_pairs": 13,
+  "first_pair_z_mm": 12,
+  "last_pair_z_mm": 150,
+  "row_angle_deg": 35,
+  "sucker_radius_base_mm": 5,
+  "sucker_radius_tip_mm": 2.35,
+  "sucker_height_base_mm": 3.8,
+  "sucker_height_tip_mm": 2.1
+}
