@@ -7,7 +7,8 @@ CORE=HERE.parents[2]/"BioSoft-Core"
 sys.path.insert(0,str(CORE))
 from biosoft_geometry import export_model
 
-def generate(p):
+def generate(p,output=None):
+    output=Path(output) if output is not None else HERE/"outputs"
     L=p["length_mm"]; R=p["base_radius_mm"]; r=p["tip_radius_mm"]
     n=p["sucker_pairs"]; a=p["row_angle_deg"]
     start=p["first_pair_z_mm"]; end=p["last_pair_z_mm"]
@@ -21,7 +22,7 @@ def generate(p):
     arm=Cone(R,r,H,align=align)
     top=arm.edges().filter_by(GeomType.CIRCLE).sort_by(Axis.Z)[-1:]
     arm=fillet(top,radius=min(1.0,r/3))
-    body_report=export_model(arm,HERE/"outputs","arm_blank")
+    body_report=export_model(arm,output,"arm_blank")
     cups=[]
     for i in range(n):
         u=i/(n-1); z=start+(end-start)*u; radius=R+(r-R)*z/H
@@ -36,9 +37,9 @@ def generate(p):
             arm=arm+cup
             cups.append({"pair":i+1,"row":sign,"center_mm":list(origin),"rim_diameter_mm":2*cr,"height_mm":ch})
     if len(arm.solids())!=1:raise ValueError("arm and suction cups are not a single connected solid")
-    report=export_model(arm,HERE/"outputs","octopus_arm")
+    report=export_model(arm,output,"octopus_arm")
     design={"case":"BR-002","scope":"passive geometry only; no actual suction, actuation or material qualification","parameters":p,"sucker_count":len(cups),"suckers":cups,"body_report":body_report,"assembly_report":report}
-    (HERE/"outputs"/"design.json").write_text(json.dumps(design,indent=2),encoding="utf-8")
+    (output/"design.json").write_text(json.dumps(design,indent=2),encoding="utf-8")
     print(json.dumps({"case":"BR-002","sucker_count":len(cups),"volume_mm3":report["brep_volume_mm3"],"mesh_relative_error":report["mesh_relative_error"],"solid_count":report["solid_count"]},indent=2))
     print("BR-002 GEOMETRY PASS")
 if __name__=="__main__":generate(json.loads((HERE/"parameters.json").read_text(encoding="utf-8")))
